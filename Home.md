@@ -45,11 +45,19 @@ This is the backend API URL for getting the list of SkillSTAR chain questionnair
 
 (Coincidentally, you can use a similar URL format on the frontend to view and edit the the participant chain questionnaire data: `<frontendUrl>/#/flow/skillstar/<participant_id>`)
 
-#### Chain
+#### Saving SkillSTAR chain data to the database
+
+##### Add a completely new chain for a given participant
+
+This is the backend URL for POSTing the data for the entire chain at once:
 `<apiUrl>/flow/skillstar/chain_questionnaire`
 
-#### chainSession: `<apiUrl>/q/chain_questionnaire/<questionnaire_id>`
+In the body of the POST request, make sure `participant_id` field is populated. 
 
+##### Update chain data for an existing chain:
 
-#### chainSteps: `<apiUrl>/chain_steps`
+You'll need to get the questionnaire ID from the steps above. Then do a PUT request to the backend to edit the existing questionnaire record in the database. This is the backend URL for that endpoint:
+`<apiUrl>/q/chain_questionnaire/<questionnaire_id>`
+
+##### Get the list of steps in the SkillSTAR chain: `<apiUrl>/chain_steps`
 
